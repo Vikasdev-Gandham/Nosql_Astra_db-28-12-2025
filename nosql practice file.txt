@@ -1,0 +1,372 @@
+Connected as vikasdevg@gmail.com.
+Connected to cndb at cassandra.ingress:9042.
+[cqlsh 6.8.0 | Cassandra 4.0.0.6816 | CQL spec 3.4.5 | Native protocol v4 | TLS]
+Use HELP for help.
+token@cqlsh> DROP TABLE IF EXISTS aleins;
+InvalidRequest: Error from server: code=2200 [Invalid query] message="No keyspace has been specified. USE a keyspace, or explicitly specify keyspace.tablename"
+token@cqlsh> DROP TABLE IF EXISTS aliens;
+InvalidRequest: Error from server: code=2200 [Invalid query] message="No keyspace has been specified. USE a keyspace, or explicitly specify keyspace.tablename"
+token@cqlsh> desc keyspaces;
+
+system_auth    data_endpoint_auth  default_keyspace     
+system_schema  system              system_views         
+datastax_sla   system_traces       system_virtual_schema
+
+token@cqlsh> use vikas-db
+   ... sdsflhasdjf
+   ... sdfsad
+   ... ;
+Improper use command.
+token@cqlsh> use vikas-db;
+Improper use command.
+token@cqlsh> 
+token@cqlsh> 
+token@cqlsh> show tables;
+Improper show command.
+token@cqlsh> create table aliens (
+   ... aname text,
+   ... techn text,
+   ... exp int,
+   ... id int,
+   ... primary key (id)
+   ... );
+InvalidRequest: Error from server: code=2200 [Invalid query] message="No keyspace has been specified. USE a keyspace, or explicitly specify keyspace.tablename"
+token@cqlsh> use a keyspace;
+Improper use command.
+token@cqlsh> describe keyspaces;
+
+system_auth    data_endpoint_auth  default_keyspace     
+system_schema  system              system_views         
+datastax_sla   system_traces       system_virtual_schema
+
+token@cqlsh> use default_keyspace;
+token@cqlsh:default_keyspace> create table aliens (
+                    ... aname text,
+                    ... tech text,
+                    ... exp int,
+                    ... id int,
+                    ... primary key (id)
+                    ... );
+AlreadyExists: Table 'default_keyspace.aliens' already exists
+token@cqlsh:default_keyspace> create table employees (
+                    ... aname text,
+                    ... tech text,
+                    ... exp int,
+                    ... id int,
+                    ... primary key (id)
+                    ... );
+token@cqlsh:default_keyspace> desc employess;
+
+'employess' not found in keyspace 'default_keyspace'
+token@cqlsh:default_keyspace> desc employees;
+
+CREATE TABLE default_keyspace.employees (
+    id int PRIMARY KEY,
+    aname text,
+    exp int,
+    tech text
+) WITH additional_write_policy = '99p'
+    AND bloom_filter_fp_chance = 0.01
+    AND caching = {'keys': 'ALL', 'rows_per_partition': 'NONE'}
+    AND comment = ''
+    AND compaction = {'class': 'org.apache.cassandra.db.compaction.UnifiedCompactionStrategy'}
+    AND compression = {'chunk_length_in_kb': '16', 'class': 'org.apache.cassandra.io.compress.LZ4Compressor'}
+    AND crc_check_chance = 1.0
+    AND default_time_to_live = 0
+    AND gc_grace_seconds = 864000
+    AND max_index_interval = 2048
+    AND memtable_flush_period_in_ms = 0
+    AND min_index_interval = 128
+    AND read_repair = 'BLOCKING'
+    AND speculative_retry = '99p';
+
+token@cqlsh:default_keyspace> select * from employees;
+
+ id | aname | exp | tech
+----+-------+-----+------
+
+(0 rows)
+token@cqlsh:default_keyspace> insert into employees (id, aname, tech, exp) values (1, vikas, sql, 3);
+SyntaxException: line 1:61 no viable alternative at input ',' (... exp) values (1, [vikas],...)
+token@cqlsh:default_keyspace> 
+token@cqlsh:default_keyspace> 
+token@cqlsh:default_keyspace> insert into employees(id, aname, tech, exp) values (1, 'vikas','sql',3);
+token@cqlsh:default_keyspace> insert into employees(id, aname, tech, exp) values (2, 'shravan','java',4);
+token@cqlsh:default_keyspace> select * from employees;
+
+ id | aname   | exp | tech
+----+---------+-----+------
+  1 |   vikas |   3 |  sql
+  2 | shravan |   4 | java
+
+(2 rows)
+token@cqlsh:default_keyspace> update employees set tech='php' where id=2;
+token@cqlsh:default_keyspace> select * from employees;
+
+ id | aname   | exp | tech
+----+---------+-----+------
+  1 |   vikas |   3 |  sql
+  2 | shravan |   4 |  php
+
+(2 rows)
+token@cqlsh:default_keyspace> update employees set tech='java' where id=3;
+token@cqlsh:default_keyspace> selecct * from employees;
+SyntaxException: line 1:0 no viable alternative at input 'selecct' ([selecct]...)
+token@cqlsh:default_keyspace> select * from employees;
+
+ id | aname   | exp  | tech
+----+---------+------+------
+  1 |   vikas |    3 |  sql
+  2 | shravan |    4 |  php
+  3 |    null | null | java
+
+(3 rows)
+token@cqlsh:default_keyspace> insert into employees (id, aname, tech, exp) values (1, 'prathip', 'web3', 4);
+token@cqlsh:default_keyspace> select * from employees;
+
+ id | aname   | exp  | tech
+----+---------+------+------
+  1 | prathip |    4 | web3
+  2 | shravan |    4 |  php
+  3 |    null | null | java
+
+(3 rows)
+token@cqlsh:default_keyspace> select * from employees where id=2;
+
+ id | aname   | exp | tech
+----+---------+-----+------
+  2 | shravan |   4 |  php
+
+(1 rows)
+token@cqlsh:default_keyspace> select * from employees where aname='prathip';
+InvalidRequest: Error from server: code=2200 [Invalid query] message="Cannot execute this query as it might involve data filtering and thus may have unpredictable performance. If you want to execute this query despite the performance unpredictability, use ALLOW FILTERING"
+token@cqlsh:default_keyspace> desc keyspaces;
+
+system_auth    data_endpoint_auth  default_keyspace     
+system_schema  system              system_views         
+datastax_sla   system_traces       system_virtual_schema
+
+token@cqlsh:default_keyspace> use default_keyspace;
+token@cqlsh:default_keyspace> desc default_keyspace;
+
+CREATE KEYSPACE default_keyspace WITH replication = {'class': 'NetworkTopologyStrategy', 'us-east1': '3'}  AND durable_writes = true;
+
+CREATE TABLE default_keyspace.aliens (
+    id int PRIMARY KEY,
+    aname text,
+    exp int,
+    tech text
+) WITH additional_write_policy = '99p'
+    AND bloom_filter_fp_chance = 0.01
+    AND caching = {'keys': 'ALL', 'rows_per_partition': 'NONE'}
+    AND comment = ''
+    AND compaction = {'class': 'org.apache.cassandra.db.compaction.UnifiedCompactionStrategy'}
+    AND compression = {'chunk_length_in_kb': '16', 'class': 'org.apache.cassandra.io.compress.LZ4Compressor'}
+    AND crc_check_chance = 1.0
+    AND default_time_to_live = 0
+    AND gc_grace_seconds = 864000
+    AND max_index_interval = 2048
+    AND memtable_flush_period_in_ms = 0
+    AND min_index_interval = 128
+    AND read_repair = 'BLOCKING'
+    AND speculative_retry = '99p';
+
+CREATE TABLE default_keyspace.employees (
+    id int PRIMARY KEY,
+    aname text,
+    exp int,
+    tech text
+) WITH additional_write_policy = '99p'
+    AND bloom_filter_fp_chance = 0.01
+    AND caching = {'keys': 'ALL', 'rows_per_partition': 'NONE'}
+    AND comment = ''
+    AND compaction = {'class': 'org.apache.cassandra.db.compaction.UnifiedCompactionStrategy'}
+    AND compression = {'chunk_length_in_kb': '16', 'class': 'org.apache.cassandra.io.compress.LZ4Compressor'}
+    AND crc_check_chance = 1.0
+    AND default_time_to_live = 0
+    AND gc_grace_seconds = 864000
+    AND max_index_interval = 2048
+    AND memtable_flush_period_in_ms = 0
+    AND min_index_interval = 128
+    AND read_repair = 'BLOCKING'
+    AND speculative_retry = '99p';
+
+token@cqlsh:default_keyspace> drop table aliens;
+token@cqlsh:default_keyspace> desc employees;
+
+CREATE TABLE default_keyspace.employees (
+    id int PRIMARY KEY,
+    aname text,
+    exp int,
+    tech text
+) WITH additional_write_policy = '99p'
+    AND bloom_filter_fp_chance = 0.01
+    AND caching = {'keys': 'ALL', 'rows_per_partition': 'NONE'}
+    AND comment = ''
+    AND compaction = {'class': 'org.apache.cassandra.db.compaction.UnifiedCompactionStrategy'}
+    AND compression = {'chunk_length_in_kb': '16', 'class': 'org.apache.cassandra.io.compress.LZ4Compressor'}
+    AND crc_check_chance = 1.0
+    AND default_time_to_live = 0
+    AND gc_grace_seconds = 864000
+    AND max_index_interval = 2048
+    AND memtable_flush_period_in_ms = 0
+    AND min_index_interval = 128
+    AND read_repair = 'BLOCKING'
+    AND speculative_retry = '99p';
+
+token@cqlsh:default_keyspace> create table aliens (
+                    ... aname text,
+                    ... tech text,
+                    ... zip int,
+                    ... id uuid,
+                    ... exp float,
+                    ... primary key (id)
+                    ... );
+token@cqlsh:default_keyspace> select * from aliens;
+
+ id | aname | exp | tech | zip
+----+-------+-----+------+-----
+
+(0 rows)
+token@cqlsh:default_keyspace> insert into aliens (id, aname, exp, tech, zip) values
+                    ... (uuid(), 'navin' 5.5, 'java', 50010)
+                    ... gfgdsfgfdsg;
+SyntaxException: line 2:17 no viable alternative at input '5.5' (...values(uuid(), 'navin' [5.5]...)
+token@cqlsh:default_keyspace> insert into aliens (id, aname, exp, tech, zip) values
+                    ... (uuid(), 'navin', 5.5, 'java', 500010)
+                    ... (uudi(), 'anvi', 10, 'python', 500054);
+SyntaxException: line 3:0 mismatched input '(' expecting EOF (... 5.5, 'java', 500010)[(]...)
+token@cqlsh:default_keyspace> insert into aliens (id, aname, exp, tech, zip) values (uuid(), 'Navin', 5.5, 'java', 500010);
+token@cqlsh:default_keyspace> insert into aliens (id, aname, exp, tech, zip) values (uudi(), 'anvi', 10, 'python', 500054);
+InvalidRequest: Error from server: code=2200 [Invalid query] message="Unknown function uudi called"
+token@cqlsh:default_keyspace> select * from aliens;
+
+ id                                   | aname | exp | tech | zip
+--------------------------------------+-------+-----+------+--------
+ 146e1152-179e-499d-be4f-bfc91448aea8 | Navin | 5.5 | java | 500010
+
+(1 rows)
+token@cqlsh:default_keyspace> insert into aliens (id, aname, exp, tech, zip) values (uuid(), 'anvi', 10, 'python', 500054);
+token@cqlsh:default_keyspace> select * from aliens;
+
+ id                                   | aname | exp | tech   | zip
+--------------------------------------+-------+-----+--------+--------
+ 45f99040-8c46-4611-a795-f68c7076076a |  anvi |  10 | python | 500054
+ 146e1152-179e-499d-be4f-bfc91448aea8 | Navin | 5.5 |   java | 500010
+
+(2 rows)
+token@cqlsh:default_keyspace> insert into aliens (id, aname, exp, tech, zip) values
+                    ... (uuid(), 'vikasdev', 8.5, 'sql', 500054)
+                    ... (uudi(), 'asha myclean', 7.5, 'C++', 500054);
+SyntaxException: line 3:0 mismatched input '(' expecting EOF (... 8.5, 'sql', 500054)[(]...)
+token@cqlsh:default_keyspace> insert into aliens (id, aname, exp, tech, zip) values (uudi(), 'vikasdev', 8.5, 'sql', 500054)
+                    ... (ussid(), 'Asha myclean', 7.5, 'C++', 500054);
+SyntaxException: line 2:0 mismatched input '(' expecting EOF (... 8.5, 'sql', 500054)[(]...)
+token@cqlsh:default_keyspace> insert into aliens (id, name, exp, tech, zip) values (uuid(), 'vikasdev', 8.5,'sql',500040);
+InvalidRequest: Error from server: code=2200 [Invalid query] message="Undefined column name name in table "default_keyspace".aliens"
+token@cqlsh:default_keyspace> select * from aleins;
+InvalidRequest: Error from server: code=2200 [Invalid query] message="table aleins does not exist"
+token@cqlsh:default_keyspace> select * from aliens;
+
+ id                                   | aname | exp | tech   | zip
+--------------------------------------+-------+-----+--------+--------
+ 45f99040-8c46-4611-a795-f68c7076076a |  anvi |  10 | python | 500054
+ 146e1152-179e-499d-be4f-bfc91448aea8 | Navin | 5.5 |   java | 500010
+
+(2 rows)
+token@cqlsh:default_keyspace> insert into aliens (id, aname, exp, tech, zip) values (uuid(), 'vikasdev', 8.5, 'sql', 500054);
+token@cqlsh:default_keyspace> insert into aliens (id, aname, exp, tech, zip) values (uuid(), 'Asha myclean', 7.5, 'C++', 500054);
+token@cqlsh:default_keyspace> select * from aliens;
+
+ id                                   | aname        | exp | tech   | zip
+--------------------------------------+--------------+-----+--------+--------
+ 526dc441-06d1-4f60-97c9-81ab86a3457a | Asha myclean | 7.5 |    C++ | 500054
+ 45f99040-8c46-4611-a795-f68c7076076a |         anvi |  10 | python | 500054
+ 614ebaf4-720c-43be-873a-0171613042c1 |     vikasdev | 8.5 |    sql | 500054
+ 146e1152-179e-499d-be4f-bfc91448aea8 |        Navin | 5.5 |   java | 500010
+
+(4 rows)
+token@cqlsh:default_keyspace> insert into aliens (id, aname, exp, tech, zip) values
+                    ... (uudi(),'vicky', 5.2, 'sql', 500010)
+                    ... (uuid(),'lucky', 4, 'java', 500010);
+SyntaxException: line 3:0 mismatched input '(' expecting EOF (... 5.2, 'sql', 500010)[(]...)
+token@cqlsh:default_keyspace> 
+token@cqlsh:default_keyspace> insert into aliens (id, aname, exp, tech, zip) values (uudi(), 'vicky', 5.2 'sql', 500010);
+SyntaxException: line 1:76 no viable alternative at input 'sql' (...uudi(), 'vicky', 5.2 ['sq]...)
+token@cqlsh:default_keyspace> insert into aliens (id, aname, exp, tech, zip) values (uuid(), 'vikcy', 5.2, 'sql', 500010);
+token@cqlsh:default_keyspace> insert into aliens (id, aname, exp, tech, zip) values (uudi(), 'lucky', 4, 'java', 500010);
+InvalidRequest: Error from server: code=2200 [Invalid query] message="Unknown function uudi called"
+token@cqlsh:default_keyspace> insert into aliens (id, aname, exp, tech, zip) values 
+                    ... (uuid(), 'vicky', 5.2, 'sql', 500010)
+                    ... (uuid(), 'lucky', 4, 'java', 500010);
+SyntaxException: line 3:0 mismatched input '(' expecting EOF (... 5.2, 'sql', 500010)[(]...)
+token@cqlsh:default_keyspace> insert into aliens (id, aname, exp, tech, zip) values (uuid(), 'vikcy', 5.2, 'sql', 500010);
+token@cqlsh:default_keyspace> insert into aliens (id, aname, exp, tech, zip) values (uuid(), 'lucky', 4, 'java', 500010);
+token@cqlsh:default_keyspace> select * from aliens;
+
+ id                                   | aname        | exp | tech   | zip
+--------------------------------------+--------------+-----+--------+--------
+ 526dc441-06d1-4f60-97c9-81ab86a3457a | Asha myclean | 7.5 |    C++ | 500054
+ 5cce83e4-0e79-42b7-b4b0-b90546698043 |        vikcy | 5.2 |    sql | 500010
+ e6037240-5838-4661-90cb-7e604af1a72a |        vikcy | 5.2 |    sql | 500010
+ 45f99040-8c46-4611-a795-f68c7076076a |         anvi |  10 | python | 500054
+ 5a978a5e-8542-4f64-9a08-b8532f7d6073 |        lucky |   4 |   java | 500010
+ 614ebaf4-720c-43be-873a-0171613042c1 |     vikasdev | 8.5 |    sql | 500054
+ 146e1152-179e-499d-be4f-bfc91448aea8 |        Navin | 5.5 |   java | 500010
+
+(7 rows)
+token@cqlsh:default_keyspace> alter table aliens (created timestamp, available boolean);
+SyntaxException: line 1:19 no viable alternative at input '(' (alter table aliens [(]created...)
+token@cqlsh:default_keyspace> alter table aliens (created timestamp, available boolean);
+SyntaxException: line 1:19 no viable alternative at input '(' (alter table aliens [(]created...)
+token@cqlsh:default_keyspace> alter table aliens add (created timestamp, available boolean);
+token@cqlsh:default_keyspace> select * from aliens;
+
+ id                                   | aname        | available | created | exp | tech   | zip
+--------------------------------------+--------------+-----------+---------+-----+--------+--------
+ 526dc441-06d1-4f60-97c9-81ab86a3457a | Asha myclean |      null |    null | 7.5 |    C++ | 500054
+ 5cce83e4-0e79-42b7-b4b0-b90546698043 |        vikcy |      null |    null | 5.2 |    sql | 500010
+ e6037240-5838-4661-90cb-7e604af1a72a |        vikcy |      null |    null | 5.2 |    sql | 500010
+ 45f99040-8c46-4611-a795-f68c7076076a |         anvi |      null |    null |  10 | python | 500054
+ 5a978a5e-8542-4f64-9a08-b8532f7d6073 |        lucky |      null |    null |   4 |   java | 500010
+ 614ebaf4-720c-43be-873a-0171613042c1 |     vikasdev |      null |    null | 8.5 |    sql | 500054
+ 146e1152-179e-499d-be4f-bfc91448aea8 |        Navin |      null |    null | 5.5 |   java | 500010
+
+(7 rows)
+token@cqlsh:default_keyspace> insert into aliens (id, aname, exp, tech, zip, created, available) values (uuid(), 'dev', 4.2, 'java', 500021, '2021-04-05 08:12:38', true);
+token@cqlsh:default_keyspace> insert into aliens (id, aname, exp, tech, zip, created, available) values (uuid(), 'ashu', 3.5, 'excel', 500023, '2018-08-13 07:00:00', false);
+token@cqlsh:default_keyspace> select * from aliens;
+
+ id                                   | aname        | available | created                         | exp | tech   | zip
+--------------------------------------+--------------+-----------+---------------------------------+-----+--------+--------
+ 526dc441-06d1-4f60-97c9-81ab86a3457a | Asha myclean |      null |                            null | 7.5 |    C++ | 500054
+ 5cce83e4-0e79-42b7-b4b0-b90546698043 |        vikcy |      null |                            null | 5.2 |    sql | 500010
+ e6037240-5838-4661-90cb-7e604af1a72a |        vikcy |      null |                            null | 5.2 |    sql | 500010
+ 22dd4b87-da30-4fd4-a80b-0d7948f86d96 |          dev |      True | 2021-04-05 08:12:38.000000+0000 | 4.2 |   java | 500021
+ 45f99040-8c46-4611-a795-f68c7076076a |         anvi |      null |                            null |  10 | python | 500054
+ 6c15357a-f026-4960-b597-a50eb362908a |         ashu |     False | 2018-08-13 07:00:00.000000+0000 | 3.5 |  excel | 500023
+ 5a978a5e-8542-4f64-9a08-b8532f7d6073 |        lucky |      null |                            null |   4 |   java | 500010
+ 614ebaf4-720c-43be-873a-0171613042c1 |     vikasdev |      null |                            null | 8.5 |    sql | 500054
+ 146e1152-179e-499d-be4f-bfc91448aea8 |        Navin |      null |                            null | 5.5 |   java | 500010
+
+(9 rows)
+token@cqlsh:default_keyspace> alter table aliens add (emails set<text>, framework list<text>, previous_jobs map<text, int>);
+token@cqlsh:default_keyspace> insert into aliens (id, aname, exp, tech, zip, created, available, emails, framework, previous_jobs) values
+                    ... (uuid(), 'suraj', 15, 'java', 500053, toTimeStamp(now()), false, {'suraj@demo.com', 'suraj12@demo.com'}, ['spring', 'Hbernate', 'Sturts'], {'ecomm-dev':4, 'amazon':6});
+token@cqlsh:default_keyspace> select * from aliens;
+
+ id                                   | aname        | available | created                         | emails                                 | exp | framework                        | previous_jobs                 | tech   | zip
+--------------------------------------+--------------+-----------+---------------------------------+----------------------------------------+-----+----------------------------------+-------------------------------+--------+--------
+ 526dc441-06d1-4f60-97c9-81ab86a3457a | Asha myclean |      null |                            null |                                   null | 7.5 |                             null |                          null |    C++ | 500054
+ 5cce83e4-0e79-42b7-b4b0-b90546698043 |        vikcy |      null |                            null |                                   null | 5.2 |                             null |                          null |    sql | 500010
+ e6037240-5838-4661-90cb-7e604af1a72a |        vikcy |      null |                            null |                                   null | 5.2 |                             null |                          null |    sql | 500010
+ 22dd4b87-da30-4fd4-a80b-0d7948f86d96 |          dev |      True | 2021-04-05 08:12:38.000000+0000 |                                   null | 4.2 |                             null |                          null |   java | 500021
+ 45f99040-8c46-4611-a795-f68c7076076a |         anvi |      null |                            null |                                   null |  10 |                             null |                          null | python | 500054
+ 6c15357a-f026-4960-b597-a50eb362908a |         ashu |     False | 2018-08-13 07:00:00.000000+0000 |                                   null | 3.5 |                             null |                          null |  excel | 500023
+ 5a978a5e-8542-4f64-9a08-b8532f7d6073 |        lucky |      null |                            null |                                   null |   4 |                             null |                          null |   java | 500010
+ 614ebaf4-720c-43be-873a-0171613042c1 |     vikasdev |      null |                            null |                                   null | 8.5 |                             null |                          null |    sql | 500054
+ 2aa15fe3-da44-4149-8cf1-7fe13fcaf7da |        suraj |     False | 2025-12-21 10:59:49.093000+0000 | {'suraj12@demo.com', 'suraj@demo.com'} |  15 | ['spring', 'Hbernate', 'Sturts'] | {'amazon': 6, 'ecomm-dev': 4} |   java | 500053
+ 146e1152-179e-499d-be4f-bfc91448aea8 |        Navin |      null |                            null |                                   null | 5.5 |                             null |                          null |   java | 500010
+
+(10 rows)
+token@cqlsh:default_keyspace> 
